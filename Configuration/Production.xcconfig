@@ -1,0 +1,18 @@
+//
+//  Production.xcconfig
+//  MovieAppSwift
+//
+//  Build settings for the production environment.
+//  Secrets come from the git-ignored .env file at the repository root.
+//  See .env.example for the required keys.
+//
+
+#include? "../.env"
+
+APP_ENVIRONMENT = production
+
+// "//" starts a comment in xcconfig files, so "$()" keeps the URL intact.
+TMDB_BASE_URL = https:/$()/api.themoviedb.org/3
+
+// Custom keys are merged into the generated Info.plist from this file.
+INFOPLIST_FILE = Configuration/Info.plist

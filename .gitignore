@@ -1,0 +1,20 @@
+# Environment / secrets
+.env
+Configuration/Secrets.xcconfig
+
+# Xcode
+DerivedData/
+build/
+*.xcuserstate
+xcuserdata/
+
+# macOS
+.DS_Store
+
+# Swift Package Manager
+.build/
+Packages/
+
+# Temporary files
+*.swp
+*.tmp
