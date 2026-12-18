@@ -8,4 +8,6 @@
 nonisolated enum AppRoute: Hashable, Sendable {
     case movies(genreID: Int, genreName: String)
     case movieDetails(movieID: Int)
+    case movieReviews(movieID: Int, movieTitle: String)
+    case movieTrailers(movieID: Int, movieTitle: String)
 }

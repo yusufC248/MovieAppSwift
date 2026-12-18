@@ -42,8 +42,4 @@ nonisolated enum AppError: Error, Equatable, Sendable {
             "Something went wrong. Please try again."
         }
     }
-
-    init(_ error: any Error) {
-        self = (error as? AppError) ?? .unknown
-    }
 }

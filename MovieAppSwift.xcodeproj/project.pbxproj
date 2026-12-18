@@ -25,22 +25,9 @@
 		88A7E90230CA000000378A02 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
-/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		88A7E90130CA000000378A01 /* Exceptions for "MovieAppSwift" folder in "MovieAppSwift" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Data/.gitkeep,
-			);
-			target = 000000000000000100000000 /* MovieAppSwift */;
-		};
-/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
-
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		000000000000000000000010 /* MovieAppSwift */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				88A7E90130CA000000378A01 /* Exceptions for "MovieAppSwift" folder in "MovieAppSwift" target */,
-			);
 			path = MovieAppSwift;
 			sourceTree = "<group>";
 		};

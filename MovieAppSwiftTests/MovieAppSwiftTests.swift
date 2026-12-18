@@ -75,14 +75,6 @@ struct AppConfigurationTests {
 
 struct AppErrorTests {
 
-    @Test func keepsAppError() {
-        #expect(AppError(AppError.timeout) == .timeout)
-    }
-
-    @Test func mapsUnknownErrorToUnknown() {
-        #expect(AppError(URLError(.badURL)) == .unknown)
-    }
-
     @Test func everyCaseHasMessage() {
         let cases: [AppError] = [
             .configuration, .noConnection, .timeout, .unauthorized,
@@ -106,31 +98,37 @@ struct AppRouterTests {
         #expect(router.path == [.movies(genreID: 28, genreName: "Action"), .movieDetails(movieID: 550)])
     }
 
-    @Test func popRemovesLastRoute() {
+    @Test func ignoresPushOfRouteAlreadyOnTop() {
         let router = AppRouter()
         router.push(.movies(genreID: 28, genreName: "Action"))
         router.push(.movieDetails(movieID: 550))
 
-        router.pop()
+        router.push(.movieDetails(movieID: 550))
+
+        #expect(router.path == [.movies(genreID: 28, genreName: "Action"), .movieDetails(movieID: 550)])
+    }
+
+    @Test func allowsSameRouteDeeperInStack() {
+        let router = AppRouter()
+        router.push(.movieDetails(movieID: 550))
+        router.push(.movieReviews(movieID: 550, movieTitle: "Fight Club"))
+
+        router.push(.movieDetails(movieID: 550))
+
+        #expect(router.path.count == 3)
+    }
+
+    @Test func backNavigationThroughPathBindingRemovesTopScreen() {
+        let router = AppRouter()
+        router.push(.movies(genreID: 28, genreName: "Action"))
+        router.push(.movieDetails(movieID: 550))
+
+        // The navigation stack's back button and swipe write a shorter path.
+        router.path = Array(router.path.dropLast())
 
         #expect(router.path == [.movies(genreID: 28, genreName: "Action")])
-    }
 
-    @Test func popOnEmptyPathDoesNothing() {
-        let router = AppRouter()
-
-        router.pop()
-
-        #expect(router.path.isEmpty)
-    }
-
-    @Test func popToRootClearsPath() {
-        let router = AppRouter()
-        router.push(.movies(genreID: 28, genreName: "Action"))
-        router.push(.movieDetails(movieID: 550))
-
-        router.popToRoot()
-
-        #expect(router.path.isEmpty)
+        router.push(.movieDetails(movieID: 13))
+        #expect(router.path == [.movies(genreID: 28, genreName: "Action"), .movieDetails(movieID: 13)])
     }
 }
